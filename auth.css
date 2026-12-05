@@ -1,0 +1,647 @@
+/* =========================
+   LOGIN + DAFTAR (PANEL BERGESER)
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --maroon: #800227;
+    --dark-maroon: #570019;
+    --panel: #7C0F3C;
+    --rose: #C9758E;
+    --gold: #D5AE70;
+    --text: #421A25;
+    --ease: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+body.auth-page {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: #ECE8E8;
+    font-family: 'Segoe UI', sans-serif;
+    color: var(--text);
+}
+
+/* ---------- KARTU ---------- */
+
+.auth-card {
+    position: relative;
+    width: 100%;
+    max-width: 1000px;
+    height: 640px;
+    background: white;
+    border-radius: 40px;
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(66, 26, 37, 0.25);
+}
+
+/* ---------- PANE FORM ---------- */
+
+.pane {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    padding: 24px 44px 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-y: auto;
+    scrollbar-width: none;
+
+    /* sembunyi */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0s linear 0.4s;
+}
+
+.pane::-webkit-scrollbar { display: none; }
+
+.pane-login    { left: 50%; justify-content: center; }
+.pane-register { left: 0; }
+
+/* tampil: muncul setelah panel mulai bergeser */
+.auth-card:not(.is-register) .pane-login,
+.auth-card.is-register .pane-register {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.5s ease 0.3s, visibility 0s;
+}
+
+.pane form {
+    width: 100%;
+    max-width: 400px;
+}
+
+.auth-logo img {
+    display: block;
+    height: 78px;
+    width: auto;
+    max-width: 260px;
+    object-fit: contain;
+    margin: 0 auto 18px;
+}
+
+.pane-login .auth-logo img {
+    margin-bottom: 40px;
+}
+
+/* ---------- ALERT ---------- */
+
+.auth-alert {
+    width: 100%;
+    max-width: 400px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    background: #FDECEE;
+    border-left: 4px solid var(--maroon);
+    border-radius: 10px;
+    color: var(--dark-maroon);
+    font-size: 14px;
+}
+
+.auth-alert[hidden] { display: none; }
+
+/* ---------- INPUT PIL ---------- */
+
+.field { margin-bottom: 12px; }
+
+.input {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 16px;
+    background: #FFFAFA;
+    border: 1px solid var(--rose);
+    border-radius: 40px;
+    transition: 0.2s;
+}
+
+.input:focus-within {
+    border-color: var(--maroon);
+    box-shadow: 0 0 0 3px rgba(213, 174, 112, 0.35);
+}
+
+.input.invalid {
+    border-color: #D64545;
+    background: #FFF4F4;
+}
+
+.input svg {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: var(--maroon);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.input input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px 0;
+    background: none;
+    border: none;
+    outline: none;
+    font-size: 16px;            /* cegah zoom otomatis di iPhone */
+    font-family: inherit;
+    color: var(--text);
+}
+
+.input input::placeholder {
+    color: #8A7A7E;
+    font-size: 14px;
+}
+
+.eye {
+    padding: 8px 4px;
+    background: none;
+    border: none;
+    color: var(--maroon);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.error {
+    display: block;
+    margin: 4px 0 0 18px;
+    color: #C0392B;
+    font-size: 12px;
+}
+
+.error:empty { display: none; }
+
+.forgot {
+    display: block;
+    width: fit-content;
+    margin: 2px 0 0 auto;
+    padding: 4px 6px;
+    color: var(--maroon);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.forgot:hover { text-decoration: underline; }
+
+/* ---------- PILIHAN PERAN ---------- */
+
+.roles {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.role {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 16px;
+    background: #F7F4F4;
+    border: 1px solid var(--rose);
+    border-radius: 40px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.role input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.dot {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    background: #D2D2D2;
+    border-radius: 50%;
+    transition: 0.2s;
+}
+
+.role-text {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1E1E1E;
+}
+
+.role input:checked ~ .dot {
+    background: var(--maroon);
+    box-shadow: inset 0 0 0 5px white, 0 0 0 2px var(--maroon);
+}
+
+.role:has(input:checked) {
+    background: #FBEFF2;
+    border-color: var(--maroon);
+}
+
+.role:has(input:focus-visible) {
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+}
+
+/* ---------- TOMBOL ---------- */
+
+.submit {
+    display: block;
+    width: 210px;
+    margin: 20px auto 0;
+    padding: 13px;
+    background: var(--maroon);
+    border: none;
+    border-radius: 16px;
+    color: white;
+    font-size: 22px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow: 0 6px 14px rgba(128, 2, 39, 0.35);
+    transition: 0.25s;
+}
+
+.submit:hover {
+    background: var(--dark-maroon);
+    transform: translateY(-2px);
+}
+
+.terms {
+    margin-top: 14px;
+    text-align: center;
+    color: #887B7B;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.terms a {
+    color: var(--maroon);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.terms a:hover { text-decoration: underline; }
+
+/* ---------- PANEL MAROON (YANG BERGESER) ---------- */
+
+.slider-panel {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 5;
+    width: 50%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(160deg, #8A1245 0%, var(--panel) 55%, #6A0A33 100%);
+    border-radius: 0 110px 110px 0;
+    color: white;
+    text-align: center;
+    overflow: hidden;
+    transition: transform 0.75s var(--ease), border-radius 0.75s var(--ease);
+}
+
+.auth-card.is-register .slider-panel {
+    transform: translateX(100%);
+    border-radius: 110px 0 0 110px;
+}
+
+/* dua teks bertumpuk, saling memudar */
+
+.panel-texts {
+    display: grid;
+    padding: 80px 30px 0;
+    position: relative;
+    z-index: 2;
+}
+
+.panel-text {
+    grid-area: 1 / 1;
+    transition: opacity 0.4s ease, transform 0.5s ease, visibility 0s linear 0.4s;
+}
+
+.text-register,
+.auth-card.is-register .text-login {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+}
+
+.auth-card.is-register .text-register {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity 0.5s ease 0.3s, transform 0.5s ease 0.3s, visibility 0s;
+}
+
+.text-login {
+    transition: opacity 0.5s ease 0.3s, transform 0.5s ease 0.3s, visibility 0s;
+}
+
+.auth-card.is-register .text-login {
+    transition: opacity 0.4s ease, transform 0.5s ease, visibility 0s linear 0.4s;
+}
+
+.panel-text h2 {
+    font-size: clamp(36px, 4.6vw, 54px);
+    font-weight: 800;
+    line-height: 1.12;
+    margin-bottom: 18px;
+}
+
+.panel-text p {
+    font-size: 17px;
+    margin-bottom: 18px;
+}
+
+.panel-btn {
+    display: inline-block;
+    min-width: 140px;
+    padding: 10px 40px;
+    border: 1px solid #E7A9BC;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.04);
+    color: white;
+    font-size: 17px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.25s;
+}
+
+.panel-btn:hover {
+    background: white;
+    color: var(--maroon);
+}
+
+.panel-img {
+    margin-top: auto;
+    display: block;
+    width: 100%;
+    height: 270px;
+    object-fit: cover;
+    object-position: center bottom;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 38%);
+            mask-image: linear-gradient(to bottom, transparent 0%, #000 38%);
+}
+
+/* =========================
+   RESPONSIF
+========================= */
+
+/* Laptop kecil / tablet landscape */
+@media (max-width: 1024px) {
+    .pane { padding: 24px 28px; }
+    .slider-panel { border-radius: 0 80px 80px 0; }
+    .auth-card.is-register .slider-panel { border-radius: 80px 0 0 80px; }
+}
+
+/* Tablet portrait & HP: tumpuk, panel di bawah form */
+@media (max-width: 900px) {
+    body.auth-page {
+        padding: 14px;
+        place-items: start center;
+    }
+
+    .auth-card {
+        display: flex;
+        flex-direction: column;
+        height: auto;
+        border-radius: 28px;
+    }
+
+    .pane {
+        position: static;
+        width: 100%;
+        height: auto;
+        padding: 24px 22px 30px;
+        overflow: visible;
+        display: none;               /* hanya form aktif yang tampil */
+        opacity: 1;
+        visibility: visible;
+        transition: none;
+    }
+
+    .auth-card:not(.is-register) .pane-login,
+    .auth-card.is-register .pane-register {
+        display: flex;
+        animation: paneIn 0.5s ease;
+        transition: none;
+    }
+
+    .pane-login .auth-logo img { margin-bottom: 24px; }
+
+    .slider-panel {
+        position: relative;
+        width: 100%;
+        height: auto;
+        transform: none !important;
+        border-radius: 0 70px 0 0 !important;
+        transition: none;
+    }
+
+    .panel-texts { padding: 40px 24px 0; }
+    .panel-text h2 { font-size: 38px; }
+    .panel-img { height: 200px; }
+
+    .eye { min-height: 40px; min-width: 44px; }
+}
+
+@keyframes paneIn {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* HP kecil */
+@media (max-width: 380px) {
+    .roles { grid-template-columns: 1fr; }
+    .submit { width: 100%; font-size: 20px; }
+    .auth-logo img { height: 64px; }
+}
+
+/* Layar sangat besar */
+@media (min-width: 1600px) {
+    .auth-card { max-width: 1150px; height: 700px; }
+    .pane { padding: 30px 60px; }
+}
+
+/* Hormati pengguna yang mematikan animasi */
+@media (prefers-reduced-motion: reduce) {
+    .slider-panel,
+    .pane,
+    .panel-text {
+        transition-duration: 0.01s !important;
+        transition-delay: 0s !important;
+        animation: none !important;
+    }
+}
+/* =========================
+   TAMPILAN MOBILE
+   FORM SAJA
+========================= */
+
+@media (max-width: 800px) {
+
+    /* Background halaman */
+    body.auth-page {
+        min-height: 100vh;
+        min-height: 100dvh;
+        padding: 15px;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        background: #ECE8E8;
+    }
+
+    /* Kartu utama menjadi satu kolom */
+    .auth-card {
+        display: grid;
+        grid-template-columns: 1fr;
+        width: 100%;
+        max-width: 480px;
+        min-height: auto;
+        border-radius: 25px;
+        overflow: hidden;
+    }
+
+    /* Sembunyikan panel maroon dan gambar */
+    .slider-panel {
+        display: none !important;
+    }
+
+    .panel-img {
+        display: none !important;
+    }
+
+    /* Form memenuhi kartu */
+    .pane-register {
+        display: flex;
+        width: 100%;
+        min-width: 0;
+        padding: 25px 22px 30px;
+    }
+
+    /* Logo */
+    .auth-logo img {
+        max-width: 200px;
+        height: 65px;
+        object-fit: contain;
+    }
+
+    /* Form */
+    #registerForm {
+        width: 100%;
+        max-width: 400px;
+    }
+
+    /* Tombol dan input */
+    .input input {
+        font-size: 16px;
+    }
+}
+
+
+
+/* =========================
+   FIX MOBILE LOGIN & REGISTER
+========================= */
+
+@media screen and (max-width: 800px) {
+
+    body.auth-page {
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        min-height: 100vh;
+        min-height: 100dvh;
+        padding: 15px !important;
+    }
+
+    .auth-card {
+        display: flex !important;
+        flex-direction: column !important;
+        position: relative !important;
+        width: 100% !important;
+        max-width: 460px !important;
+        height: auto !important;
+        min-height: 0 !important;
+        border-radius: 25px !important;
+        overflow: hidden;
+    }
+
+    /* Hilangkan panel maroon dan gambar */
+    .auth-card .slider-panel {
+        display: none !important;
+    }
+
+    .auth-card .panel-img {
+        display: none !important;
+    }
+
+    /* Sembunyikan kedua form terlebih dahulu */
+    .auth-card .pane {
+        display: none !important;
+        position: static !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        padding: 30px 24px 35px !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        overflow: visible !important;
+        animation: none !important;
+    }
+
+    /* Halaman LOGIN */
+    .auth-card:not(.is-register) .pane-login {
+        display: flex !important;
+    }
+
+    /* Halaman DAFTAR */
+    .auth-card.is-register .pane-register {
+        display: flex !important;
+    }
+
+    /* Logo */
+    .auth-card .auth-logo img {
+        height: 70px !important;
+        margin-bottom: 25px !important;
+    }
+
+    /* Form */
+    .auth-card .pane form {
+        width: 100% !important;
+        max-width: 400px !important;
+    }
+
+    /* Link login dan daftar */
+    .auth-switch {
+        display: block !important;
+        width: 100%;
+        margin-top: 25px;
+        text-align: center;
+        font-size: 14px;
+        color: #7A6A6E;
+    }
+
+    .auth-switch a {
+        color: #800227;
+        font-weight: 700;
+        text-decoration: none;
+    }
+}
+
+@media screen and (max-width: 380px) {
+    .auth-card .pane {
+        padding: 25px 17px 30px !important;
+    }
+}

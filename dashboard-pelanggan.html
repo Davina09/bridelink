@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - BrideLink</title>
+
+    <link rel="stylesheet" href="dashboard-pelanggan.css">
+</head>
+<body>
+
+<!-- ========== TOP NAVBAR ========== -->
+<nav class="topbar">
+    <div class="topbar-inner">
+
+        <button class="hamburger-btn" id="hamburgerBtn" type="button" aria-label="Buka menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <a href="dashboard-pelanggan.html" class="topbar-logo">
+            <img src="logo-bridelink.png" alt="BrideLink">
+        </a>
+
+        <div class="topbar-links">
+            <a href="dashboard-pelanggan.html" class="nav-link active">
+                <svg viewBox="0 0 24 24">
+                    <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/>
+                </svg>
+                <span>Beranda</span>
+            </a>
+
+            <a href="pesanan.html" class="nav-link">
+                <svg viewBox="0 0 24 24">
+                    <path d="M4 4h16v17H4z"/>
+                    <path d="M8 8h8M8 12h8M8 16h5"/>
+                </svg>
+                <span>Pesanan Saya</span>
+            </a>
+        </div>
+
+        <div class="user-area">
+
+            <button class="bell" type="button" aria-label="Notifikasi">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15L6 17z"/><path d="M10 21a2 2 0 0 0 4 0"/></svg>
+                <span class="bell-dot"></span>
+            </button>
+
+            <span class="user-divider"></span>
+
+            <div class="user-menu" id="userMenu">
+                <button class="user-btn" type="button" id="userBtn" aria-haspopup="true" aria-expanded="false">
+                    <span class="avatar" id="avatar">D</span>
+                    <span class="user-short" id="userShort">Davina Salsabila</span>
+                </button>
+
+                <div class="user-dropdown" id="userDropdown" hidden>
+                    <a href="profil.html">Profil Saya</a>
+                    <a href="pesanan.html">Pesanan Saya</a>
+                    <a href="favorit.html">Favorit</a>
+                    <a href="login.html" class="logout">Keluar</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</nav>
+
+<!-- ========== DRAWER MENU (hanya tampil di HP) ========== -->
+<aside class="sidebar">
+
+    <div class="sidebar-logo">
+        <a href="dashboard-pelanggan.html">
+            <img src="logo-bridelink.png" alt="BrideLink" class="sidebar-logo-img">
+        </a>
+    </div>
+
+    <div class="sidebar-menu">
+        <a href="dashboard-pelanggan.html" class="sidebar-link active">
+            <svg viewBox="0 0 24 24">
+                <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/>
+            </svg>
+            <span>Beranda</span>
+        </a>
+
+        <a href="pesanan.html" class="sidebar-link">
+            <svg viewBox="0 0 24 24">
+                <path d="M4 4h16v17H4z"/>
+                <path d="M8 8h8M8 12h8M8 16h5"/>
+            </svg>
+            <span>Pesanan Saya</span>
+        </a>
+    </div>
+
+</aside>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<div class="dash">
+
+<span id="userName" hidden></span>
+    <!-- ========== BANNER + PENCARIAN ========== -->
+    <section class="banner">
+
+        <div class="banner-text">
+            <p class="banner-brand">Bridelink</p>
+            <h2>Temukan Pelaminan<br>Impianmu!</h2>
+            <p class="banner-sub">
+                Pilih pelaminan daru berbagai vendor terpercaya<br>
+                sesuai tema, budget dan tanggal acaramu
+            </p>
+        </div>
+
+        <div class="search-bar" id="searchForm">
+
+            <label class="search-field">
+                <svg class="s-icon" viewBox="0 0 24 24">
+                    <circle cx="11" cy="11" r="7"/>
+                    <path d="m20 20-4-4"/>
+                </svg>
+
+                <input
+                    type="search"
+                    id="fCari"
+                    placeholder="Cari nama pelaminan atau kota..."
+                    autocomplete="off"
+                >
+            </label>
+
+            <a href="cari.html" class="search-btn">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="11" cy="11" r="7"/>
+                    <path d="m20 20-4-4"/>
+                </svg>
+                Pencarian
+            </a>
+
+        </div>
+    </section>
+
+    <!-- ========== REKOMENDASI ========== -->
+    <section class="reco">
+
+        <div class="reco-head">
+            <h2>Rekomendasi Pelaminan</h2>
+            <button type="button" class="reset-btn" id="resetBtn" hidden>Hapus filter</button>
+        </div>
+
+        <div class="reco-grid" id="recoGrid"></div>
+
+        <p class="reco-empty" id="recoEmpty" hidden>
+            Belum ada pelaminan yang cocok. Coba kata kunci lain.
+        </p>
+
+    </section>
+
+</div>
+
+<script src="data-pelaminan.js"></script>
+<script src="dashboard-pelanggan.js"></script>
+</body>
+</html>

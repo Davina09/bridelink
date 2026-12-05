@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - BrideLink</title>
+
+    <link rel="stylesheet" href="mobile-auth.css">
+</head>
+
+<body class="mobile-auth-page">
+
+    <main class="mobile-auth-card" id="authCard" data-mode="login">
+
+        <a href="index.html" class="mobile-logo">
+            <img src="logo-bridelink.png" alt="BrideLink">
+        </a>
+
+        <div class="mobile-heading">
+            <h1>Selamat Datang!</h1>
+            <p>Login untuk menemukan pelaminan impianmu.</p>
+        </div>
+
+        <div class="auth-alert" id="loginAlert" role="alert" hidden></div>
+
+        <form id="loginForm" action="#" method="post" novalidate>
+
+            <div class="mobile-field">
+                <label>Email atau Nomor WhatsApp</label>
+
+                <div class="input mobile-input">
+                    <input
+                        type="text"
+                        name="identifier"
+                        placeholder="Masukkan email atau nomor WhatsApp"
+                        autocomplete="username"
+                        required>
+                </div>
+
+                <small class="error" data-error-for="identifier"></small>
+            </div>
+
+            <div class="mobile-field">
+                <label>Password</label>
+
+                <div class="input mobile-input">
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        name="password"
+                        placeholder="Masukkan password"
+                        autocomplete="current-password"
+                        required>
+
+                    <button
+                        type="button"
+                        class="eye"
+                        data-target="loginPassword">
+                        Lihat
+                    </button>
+                </div>
+
+                <small class="error" data-error-for="password"></small>
+            </div>
+
+            <div class="mobile-forgot">
+                <a href="lupa-password.html">Lupa password?</a>
+            </div>
+
+            <button type="submit" class="mobile-submit">
+                Login
+            </button>
+
+        </form>
+
+        <div class="mobile-switch">
+            Belum punya akun?
+            <a href="register-mobile.html">Daftar sekarang</a>
+        </div>
+
+    </main>
+
+    <script>
+        // Jika dibuka melalui laptop, arahkan ke halaman desktop.
+        if (window.innerWidth > 900) {
+            window.location.replace("login.html");
+        }
+    </script>
+
+    <script src="auth.js"></script>
+
+</body>
+</html>

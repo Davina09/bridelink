@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Pesanan - BrideLink</title>
+    <link rel="stylesheet" href="detail-pesanan.css">
+</head>
+<body>
+
+<main class="detail-container">
+
+    <div class="page-heading">
+        <div class="title-row">
+            <a href="pesanan.html" class="back-arrow" aria-label="Kembali">←</a>
+            <h1>Detail Pesanan</h1>
+        </div>
+        <p>Lihat informasi lengkap pesanan dan pembayaran kamu.</p>
+    </div>
+
+    <div id="detailContent">
+        <p>Memuat detail pesanan...</p>
+    </div>
+
+</main>
+
+<!-- POPUP PEMBATALAN -->
+<div class="modal-overlay" id="cancelModal">
+    <div class="modal">
+        <h2>Ajukan Pembatalan</h2>
+        <p class="modal-description">
+            Jelaskan alasan kamu ingin membatalkan pesanan ini.
+        </p>
+
+        <label for="cancelReason">Alasan Pembatalan</label>
+        <textarea id="cancelReason"
+                  placeholder="Tuliskan alasan pembatalan..."></textarea>
+
+        <div class="modal-actions">
+            <button type="button" class="btn-secondary" id="closeCancel">Batal</button>
+            <button type="button" class="btn-primary" id="submitCancel">Kirim</button>
+        </div>
+    </div>
+</div>
+
+<!-- POPUP RATING DAN ULASAN -->
+<div class="modal-overlay" id="reviewModal">
+    <div class="modal">
+        <h2>Rating dan Ulasan</h2>
+        <p class="modal-description">
+            Bagaimana pengalaman kamu menggunakan layanan vendor ini?
+        </p>
+
+        <label>Rating</label>
+        <div class="rating-stars" id="ratingStars">
+            <button type="button" data-rating="1">★</button>
+            <button type="button" data-rating="2">★</button>
+            <button type="button" data-rating="3">★</button>
+            <button type="button" data-rating="4">★</button>
+            <button type="button" data-rating="5">★</button>
+        </div>
+
+        <label for="reviewText">Ulasan</label>
+        <textarea id="reviewText"
+                  placeholder="Ceritakan pengalaman kamu..."></textarea>
+
+        <label for="reviewMedia">Foto atau Video <small>(maksimal 5)</small></label>
+        <input type="file" id="reviewMedia" accept="image/*,video/*" multiple>
+        <div id="mediaPreview" class="media-preview"></div>
+
+        <div class="modal-actions">
+            <button type="button" class="btn-secondary" id="closeReview">Batal</button>
+            <button type="button" class="btn-primary" id="submitReview">Kirim</button>
+        </div>
+    </div>
+</div>
+
+<!-- POPUP LIHAT RATING DAN ULASAN -->
+<div class="modal-overlay" id="viewReviewModal">
+    <div class="modal">
+        <h2>Rating dan Ulasan Kamu</h2>
+        <div id="viewReviewContent"></div>
+
+        <div class="modal-actions">
+            <button type="button" class="btn-secondary" id="closeViewReview">Tutup</button>
+        </div>
+    </div>
+</div>
+
+<script src="detail-pesanan.js"></script>
+</body>
+</html>

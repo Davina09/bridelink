@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pencarian - BrideLink</title>
+
+    <link rel="stylesheet" href="cari.css">
+</head>
+<body class="page-cari">
+
+<!-- ========== ISI HALAMAN ========== -->
+<main class="dash">
+
+    <!-- Bar pencarian -->
+    <div class="sr-search">
+        <label class="sr-search-field">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/>
+                <path d="m20 20-4-4"/>
+            </svg>
+            <input type="search" id="fKata" placeholder="Cari nama vendor" autocomplete="off">
+        </label>
+        <button type="button" class="sr-search-btn" id="btnCari">Cari</button>
+    </div>
+
+    <!-- Filter -->
+    <div class="sr-filters">
+
+        <!-- Range harga: ketik minimum & maksimum -->
+        <div class="sr-filter sr-has-panel" id="wrapHarga">
+            <button type="button" class="sr-filter-btn" id="btnHarga" aria-haspopup="true" aria-expanded="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/>
+                    <circle cx="8" cy="8" r="1.4"/>
+                </svg>
+                <span class="sr-filter-text">Range Harga</span>
+                <svg class="sr-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+
+            <div class="sr-price-panel" id="panelHarga" hidden>
+                <p class="sr-panel-title">Range Harga</p>
+
+                <div class="sr-price-inputs">
+                    <label>
+                        <span>Rp</span>
+                        <input type="text" id="fMin" inputmode="numeric" placeholder="MIN" autocomplete="off">
+                    </label>
+                    <i class="sr-sep" aria-hidden="true"></i>
+                    <label>
+                        <span>Rp</span>
+                        <input type="text" id="fMax" inputmode="numeric" placeholder="MAKS" autocomplete="off">
+                    </label>
+                </div>
+
+                <p class="sr-panel-error" id="errHarga" hidden>Harga maksimum harus lebih besar dari minimum.</p>
+
+                <div class="sr-panel-actions">
+                    <button type="button" class="sr-btn-ghost" id="btnHargaReset">Reset</button>
+                    <button type="button" class="sr-btn-fill" id="btnHargaOk">Terapkan</button>
+                </div>
+            </div>
+        </div>
+
+        <label class="sr-filter" id="wrapTanggal">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="16" rx="2"/>
+                <path d="M3 10h18M8 3v4M16 3v4"/>
+            </svg>
+            <span class="sr-filter-text">Tanggal</span>
+            <svg class="sr-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            <input type="date" id="fTanggal" aria-label="Tanggal acara">
+        </label>
+
+        <label class="sr-filter" id="wrapLokasi">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/>
+                <circle cx="12" cy="9.5" r="2.5"/>
+            </svg>
+            <span class="sr-filter-text">Lokasi</span>
+            <svg class="sr-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            <select id="fLokasi" aria-label="Lokasi (kecamatan di Palembang)">
+                <option value="">Semua Wilayah Palembang</option>
+            </select>
+        </label>
+
+        <label class="sr-filter" id="wrapKategori">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="2"/>
+                <rect x="14" y="3" width="7" height="7" rx="2"/>
+                <rect x="3" y="14" width="7" height="7" rx="2"/>
+                <rect x="14" y="14" width="7" height="7" rx="2"/>
+            </svg>
+            <span class="sr-filter-text">Kategori</span>
+            <svg class="sr-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            <select id="fKategori" aria-label="Kategori">
+                <option value="">Semua Kategori</option>
+            </select>
+        </label>
+
+    </div>
+
+    <!-- Hasil (baru tampil setelah menekan Cari) -->
+    <section id="srHasil" hidden>
+        <div class="sr-head">
+            <h2>Hasil Pencarian <small id="srCount"></small></h2>
+            <button type="button" class="sr-reset" id="btnReset">Hapus filter</button>
+        </div>
+
+        <div class="sr-list" id="srList"></div>
+
+        <p class="sr-empty" id="srEmpty" hidden>
+            Belum ada pelaminan yang cocok. Coba ubah kata kunci atau filter.
+        </p>
+    </section>
+
+</main>
+
+<script>
+    /* Penangkap error untuk membantu mencari masalah pada file data */
+    window.addEventListener("error", function (e) {
+        var nama = (e.filename || "").split("/").pop();
+        if (nama) window.__errData = e.message + " (" + nama + ":" + e.lineno + ")";
+    });
+</script>
+<script src="data-pelaminan.js" onerror="window.__gagalMuat='pelaminan.js'"></script>
+<script src="cari.js"></script>
+</body>
+</html>

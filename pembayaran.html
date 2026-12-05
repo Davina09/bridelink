@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembayaran - BrideLink</title>
+    <link rel="stylesheet" href="pembayaran.css">
+</head>
+<body>
+
+
+
+<main class="container">
+    <div class="page-heading">
+        <p class="eyebrow">BRIDELINK CHECKOUT</p>
+
+        <div class="title-row">
+            <a href="javascript:history.back()" class="back-arrow" aria-label="Kembali">←</a>
+            <h1>Lengkapi Pemesanan</h1>
+        </div>
+
+        <p>Isi data acara dan pilih metode pembayaran untuk melanjutkan pesananmu.</p>
+    </div>
+
+    <form id="paymentForm">
+        <div class="checkout-layout">
+
+            <div class="form-column">
+
+                <section class="panel">
+                    <div class="section-heading">
+                        <span class="number">01</span>
+                        <div>
+                            <h2>Data Pemesan</h2>
+                            <p>Masukkan informasi pembeli.</p>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="buyerName">Nama Pembeli <span>*</span></label>
+                        <input type="text" id="buyerName" name="buyerName"
+                               placeholder="Masukkan nama lengkap" required>
+                    </div>
+                </section>
+
+                <section class="panel">
+                    <div class="section-heading">
+                        <span class="number">02</span>
+                        <div>
+                            <h2>Data Pengantin</h2>
+                            <p>Masukkan nama kedua calon pengantin.</p>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="groomName">Nama Pengantin Pria <span>*</span></label>
+                        <input type="text" id="groomName" name="groomName"
+                               placeholder="Nama lengkap pengantin pria" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="brideName">Nama Pengantin Wanita <span>*</span></label>
+                        <input type="text" id="brideName" name="brideName"
+                               placeholder="Nama lengkap pengantin wanita" required>
+                    </div>
+                </section>
+
+                <section class="panel">
+                    <div class="section-heading">
+                        <span class="number">03</span>
+                        <div>
+                            <h2>Lokasi Acara</h2>
+                            <p>Berikan informasi lengkap lokasi pelaksanaan acara.</p>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="city">Kota / Kabupaten <span>*</span></label>
+                        <input type="text" id="city" name="city"
+                               placeholder="Contoh: Palembang" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="district">Kecamatan <span>*</span></label>
+                        <input type="text" id="district" name="district"
+                               placeholder="Contoh: Ilir Barat I" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="placeName">Nama Tempat <span>*</span></label>
+                        <input type="text" id="placeName" name="placeName"
+                               placeholder="Contoh: Hotel, gedung, nama jalan atau gang" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="fullAddress">Alamat Lengkap <span>*</span></label>
+                        <textarea id="fullAddress" name="fullAddress" rows="3"
+                                  placeholder="Masukkan nama jalan, nomor, RT/RW, patokan lokasi, dan detail lainnya"
+                                  required></textarea>
+                    </div>
+
+                    <div class="field">
+                        <label for="mapsLink">Link Google Maps <small>(Opsional)</small></label>
+                        <input type="url" id="mapsLink" name="mapsLink"
+                               placeholder="https://maps.google.com/...">
+                    </div>
+
+                    
+                </section>
+
+                <section class="panel">
+                    <div class="section-heading">
+                        <span class="number">04</span>
+                        <div>
+                            <h2>Metode Pembayaran</h2>
+                            <p>Pilih metode pembayaran yang ingin digunakan.</p>
+                        </div>
+                    </div>
+
+                    <div class="payment-options">
+                        <label class="payment-option">
+                            <input type="radio" name="paymentMethod" value="QRIS" required>
+                            <span class="payment-icon">▦</span>
+                            <span class="payment-info">
+                                <strong>QRIS</strong>
+                                <small>Scan kode QR untuk membayar</small>
+                            </span>
+                            <span class="radio-circle"></span>
+                        </label>
+
+                        <label class="payment-option">
+                            <input type="radio" name="paymentMethod" value="Transfer Bank">
+                            <span class="payment-icon">▤</span>
+                            <span class="payment-info">
+                                <strong>Transfer Bank</strong>
+                                <small>BCA, BRI, BNI, Mandiri, dan lainnya</small>
+                            </span>
+                            <span class="radio-circle"></span>
+                        </label>
+
+                        <label class="payment-option">
+                            <input type="radio" name="paymentMethod" value="E-Wallet">
+                            <span class="payment-icon">▣</span>
+                            <span class="payment-info">
+                                <strong>E-Wallet</strong>
+                                <small>GoPay, OVO, DANA, ShopeePay</small>
+                            </span>
+                            <span class="radio-circle"></span>
+                        </label>
+
+                        <label class="payment-option">
+                            <input type="radio" name="paymentMethod" value="Kartu Kredit">
+                            <span class="payment-icon">▰</span>
+                            <span class="payment-info">
+                                <strong>Kartu Kredit</strong>
+                                <small>Visa, Mastercard, dan lainnya</small>
+                            </span>
+                            <span class="radio-circle"></span>
+                        </label>
+                    </div>
+
+                    <div id="paymentInfo" class="payment-info-box" hidden>
+                        Pilih metode pembayaran untuk melihat informasi selanjutnya.
+                    </div>
+                </section>
+            </div>
+
+            <aside class="summary-column">
+                <section class="panel summary-panel">
+                    <h2>Ringkasan Pesanan</h2>
+
+                    <div class="vendor-summary">
+                        <div class="vendor-photo" id="vendorPhoto">BL</div>
+                        <div>
+                            <strong id="vendorName">Nama Vendor</strong>
+                            <p id="productName">Nama Pelaminan</p>
+                        </div>
+                    </div>
+
+                    <div class="summary-line">
+                        <span>Paket</span>
+                        <strong id="packageName">-</strong>
+                    </div>
+                    <div class="summary-line">
+                        <span>Tanggal acara</span>
+                        <strong id="summaryDate">Belum dipilih</strong>
+                    </div>
+                    <div class="summary-line">
+                        <span>Harga pelaminan</span>
+                        <strong id="basePrice">Rp0</strong>
+                    </div>
+                    <div class="summary-line">
+                        <span>Add-on</span>
+                        <strong id="addonPrice">Rp0</strong>
+                    </div>
+
+                    <div class="summary-total">
+                        <span>Total Pembayaran</span>
+                        <strong id="totalPrice">Rp0</strong>
+                    </div>
+
+                    <button type="submit" class="pay-button" id="payButton">
+                        Lanjutkan Pembayaran
+                    </button>
+
+                    <p class="secure-note">Pastikan data pemesanan sudah benar sebelum melanjutkan.</p>
+                </section>
+            </aside>
+
+        </div>
+    </form>
+</main>
+
+<script src="pembayaran.js"></script>
+</body>
+</html>

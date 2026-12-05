@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BrideLink - Wedding Marketplace</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+   
+
+
+<!-- NAVBAR -->
+<header class="navbar">
+
+    <!-- LOGO -->
+    <a href="index.html" class="logo">
+        <img src="logo.png" alt="BrideLink">
+    </a>
+
+    <!-- MENU DESKTOP -->
+    <div class="top-menu">
+        <a href="index.html">Beranda</a>
+        <a href="#tentang">Tentang Kami</a>
+        <a href="login.html">Login</a>
+        <a href="register.html">Daftar</a>
+    </div>
+
+    <!-- HAMBURGER HP -->
+    <button class="menu-btn" id="menuBtn">☰</button>
+
+</header>
+
+
+<!-- OVERLAY -->
+<div class="overlay" id="overlay"></div>
+
+<!-- SIDEBAR HP -->
+<nav class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <h2>BrideLink</h2>
+        <button id="closeBtn">×</button>
+    </div>
+
+    <a href="index.html">Beranda</a>
+    <a href="#pelaminan">Pelaminan</a>
+    <a href="#cara-kerja">Tentang</a>
+    <hr>
+    <a href="login.html">Login</a>
+    <a href="register.html" class="register-link">Daftar Sekarang</a>
+</nav>
+
+<!-- HERO SLIDER -->
+<section class="hero-slider" id="beranda">
+
+    <div class="slides">
+        <div class="slide">
+            <img src="hero-1.jpg" alt="Pelaminan elegan">
+        </div>
+
+        <div class="slide">
+            <img src="hero-2.jpg" alt="Pelaminan mewah">
+        </div>
+
+        <div class="slide">
+            <img src="hero-3.jpg" alt="Pelaminan romantis">
+        </div>
+
+         <div class="slide">
+            <img src="hero-4.jpg" alt="Pelaminan romantis">
+        </div>
+    </div>
+
+    <div class="slide-content">
+        <h1>Wujudkan Pernikahan Impianmu</h1>
+        <p>Temukan pelaminan dan vendor terbaik untuk hari istimewamu</p>
+    </div>
+
+</section>
+
+<section class="recommendation-section" id="pelaminan">
+
+    <div class="recommendation-header">
+        <div>
+            <h2>Rekomendasi Pelaminan</h2>
+        </div>
+    </div>
+
+    <div class="vendor-carousel">
+
+        <button class="carousel-arrow prev" id="prevVendor" aria-label="Sebelumnya">‹</button>
+
+        <div class="vendor-list" id="vendorList">
+
+             <!-- KARTU 1 -->
+            <article class="vendor-card">
+                <a href="login.html" class="vendor-photo">
+                    <img src="pelaminan-1.jpg" alt="Pelaminan elegan modern">
+                    <span class="vendor-badge">Pilihan populer</span>
+                </a>
+
+                <div class="vendor-info">
+                    <h3>Elegant Wedding Decoration</h3>
+                    <p class="vendor-location">Palembang, Sumatera Selatan</p>
+
+                    <div class="vendor-rating">
+                        <span>★</span> 4.9
+                        <span class="rating-count">(120 ulasan)</span>
+                    </div>
+
+                    <div class="vendor-price">
+                        <small>Harga mulai dari</small>
+                        <strong>Rp 8.500.000</strong>
+                    </div>
+                </div>
+            </article>
+
+            <!-- KARTU 2 -->
+            <article class="vendor-card">
+                <a href="login.html" class="vendor-photo">
+                    <img src="pelaminan-2.jpg" alt="Pelaminan mewah">
+                    <span class="vendor-badge">Favorit</span>
+                </a>
+
+                <div class="vendor-info">
+                    <h3>Royal Wedding Decoration</h3>
+                    <p class="vendor-location">Palembang, Sumatera Selatan</p>
+
+                    <div class="vendor-rating">
+                        <span>★</span> 4.8
+                        <span class="rating-count">(98 ulasan)</span>
+                    </div>
+
+                    <div class="vendor-price">
+                        <small>Harga mulai dari</small>
+                        <strong>Rp 12.000.000</strong>
+                    </div>
+                </div>
+            </article>
+
+            <!-- KARTU 3 -->
+            <article class="vendor-card">
+                <a href="login.html" class="vendor-photo">
+                    <img src="pelaminan-3.jpg" alt="Pelaminan minimalis">
+                    <span class="vendor-badge">Pilihan populer</span>
+                </a>
+
+                <div class="vendor-info">
+                    <h3>Melati Decor Palembang</h3>
+                    <p class="vendor-location">Palembang, Sumatera Selatan</p>
+
+                    <div class="vendor-rating">
+                        <span>★</span> 4.9
+                        <span class="rating-count">(85 ulasan)</span>
+                    </div>
+
+                    <div class="vendor-price">
+                        <small>Harga mulai dari</small>
+                        <strong>Rp 6.500.000</strong>
+                    </div>
+                </div>
+            </article>
+
+            <!-- KARTU 4 -->
+            <article class="vendor-card">
+                <a href="login.html" class="vendor-photo">
+                    <img src="pelaminan-4.jpg" alt="Pelaminan tradisional">
+                    <span class="vendor-badge">Favorit</span>
+                </a>
+
+                <div class="vendor-info">
+                    <h3>Anggun Wedding Organizer</h3>
+                    <p class="vendor-location">Palembang, Sumatera Selatan</p>
+
+                    <div class="vendor-rating">
+                        <span>★</span> 4.7
+                        <span class="rating-count">(76 ulasan)</span>
+                    </div>
+
+                    <div class="vendor-price">
+                        <small>Harga mulai dari</small>
+                        <strong>Rp 9.000.000</strong>
+                    </div>
+                </div>
+            </article>
+
+            <!-- KARTU 5-8 -->
+            <!-- Salin struktur kartu yang sama, ganti gambar dan informasinya -->
+
+            <article class="vendor-card">
+                <a href="login.html" class="vendor-photo">
+                    <img src="pelaminan-5.jpg" alt="Pelaminan">
+                    <span class="vendor-badge">Pilihan populer </span>
+                </a>
+                <div class="vendor-info">
+                    <h3>Melati Decor Palembang</h3>
+                    <p class="vendor-location">Palembang, Sumatera Selatan</p>
+                    <div class="vendor-rating">
+                        <span>★</span> 4.9
+                        <span class="rating-count">(85 ulasan)</span>
+                    </div>
+                    <div class="vendor-price">
+                        <small>Harga mulai dari</small>
+                        <strong>Rp 6.500.000</strong>
+                    </div>
+                </div>
+            </article>
+
+            <article class="vendor-card">
+                <a href="login.html" class="vendor-photo">
+                    <img src="pelaminan-6.jpg" alt="Pelaminan">
+                    <span class="vendor-badge">Favorit</span>
+                </a>
+                <div class="vendor-info">
+                    <h3>Melati Decor Palembang</h3>
+                    <p class="vendor-location">Palembang, Sumatera Selatan</p>
+                    <div class="vendor-rating">
+                        <span>★</span> 4.9
+                        <span class="rating-count">(85 ulasan)</span>
+                    </div>
+                    <div class="vendor-price">
+                        <small>Harga mulai dari</small>
+                        <strong>Rp 6.500.000</strong>
+                    </div>
+                </div>
+            </article>
+
+            <article class="vendor-card">
+                <a href="login.html" class="vendor-photo">
+                    <img src="pelaminan-7.jpg" alt="Pelaminan">
+                    <span class="vendor-badge">Favorit</span>
+                </a>
+                <div class="vendor-info">
+                    <h3>Melati Decor Palembang</h3>
+                    <p class="vendor-location">Palembang, Sumatera Selatan</p>
+                    <div class="vendor-rating">
+                        <span>★</span> 4.9
+                        <span class="rating-count">(85 ulasan)</span>
+                    </div>
+                    <div class="vendor-price">
+                        <small>Harga mulai dari</small>
+                        <strong>Rp 6.500.000</strong>
+                    </div>
+                </div>
+            </article>
+
+            <article class="vendor-card">
+                <a href="login.html" class="vendor-photo">
+                    <img src="pelaminan-8.jpg" alt="Pelaminan">
+                    <span class="vendor-badge">Favorit</span>
+                </a>
+                <div class="vendor-info">
+                    <h3>Melati Decor Palembang</h3>
+                    <p class="vendor-location">Palembang, Sumatera Selatan</p>
+                    <div class="vendor-rating">
+                        <span>★</span> 4.9
+                        <span class="rating-count">(85 ulasan)</span>
+                    </div>
+                    <div class="vendor-price">
+                        <small>Harga mulai dari</small>
+                        <strong>Rp 6.500.000</strong>
+                    </div>
+                    </div>
+                     </article>
+
+        <button class="carousel-arrow next" id="nextVendor" aria-label="Berikutnya">›</button>
+
+    </div>
+
+</section>
+
+<!-- TESTIMONI PASANGAN -->
+<section class="testimonial-section" id="testimoni">
+
+    <div class="testimonial-header">
+        <span class="testimonial-label">Testimoni</span>
+        <h2>Kisah Bahagia Pasangan BrideLink</h2>
+        <p>Cerita nyata dari pasangan yang sudah mewujudkan hari istimewanya bersama kami</p>
+    </div>
+
+    <div class="testimonial-grid">
+
+        <!-- TESTIMONI 1 -->
+        <article class="testimonial-card">
+            <div class="testimonial-stars" aria-label="Rating 5 dari 5">★★★★★</div>
+            <p class="testimonial-quote">
+                Prosesnya mudah banget. Bisa bandingkan harga dan lihat ulasan dulu,
+                jadi tidak ragu waktu memilih pelaminan. Hasilnya sesuai ekspektasi!
+            </p>
+
+            <div class="testimonial-person">
+                <img src="testimoni-1.jpg" alt="Rina & Dimas">
+                <div>
+                    <h3>Rina & Dimas</h3>
+                    <small>Menikah Maret 2026 · Palembang</small>
+                </div>
+            </div>
+
+            <div class="testimonial-vendor">
+                Memakai <a href="detail-pelaminan.html">Elegant Wedding Decoration</a>
+            </div>
+        </article>
+
+        <!-- TESTIMONI 2 -->
+        <article class="testimonial-card">
+            <div class="testimonial-stars" aria-label="Rating 5 dari 5">★★★★★</div>
+            <p class="testimonial-quote">
+                Vendornya ramah dan responsif. Semua pertanyaan kami dijawab cepat,
+                dan dekorasinya jauh lebih cantik dari fotonya.
+            </p>
+
+            <div class="testimonial-person">
+                <img src="testimoni-2.jpg" alt="Sari & Andi">
+                <div>
+                    <h3>Sari & Andi</h3>
+                    <small>Menikah Juni 2026 · Palembang</small>
+                </div>
+            </div>
+
+            <div class="testimonial-vendor">
+                Memakai <a href="detail-pelaminan.html">Royal Wedding Decoration</a>
+            </div>
+        </article>
+
+        <!-- TESTIMONI 3 -->
+        <article class="testimonial-card">
+            <div class="testimonial-stars" aria-label="Rating 5 dari 5">★★★★★</div>
+            <p class="testimonial-quote">
+                Budget kami terbatas, tapi lewat BrideLink kami menemukan paket yang pas
+                tanpa biaya tersembunyi. Sangat membantu!
+            </p>
+
+            <div class="testimonial-person">
+                <img src="testimoni-3.jpg" alt="Maya & Fajar">
+                <div>
+                    <h3>Maya & Fajar</h3>
+                    <small>Menikah Agustus 2026 · Prabumulih</small>
+                </div>
+            </div>
+
+            <div class="testimonial-vendor">
+                Memakai <a href="detail-pelaminan.html">Melati Decor Palembang</a>
+            </div>
+        </article>
+
+    </div>
+</section>
+
+<!-- CTA DAFTAR -->
+<section class="cta-section" id="daftar">
+
+    <div class="cta-box">
+
+        <span class="cta-label">Gratis untuk calon pengantin</span>
+
+        <h2>Mulai Rencanakan Pernikahanmu Hari Ini</h2>
+
+        <p>
+            Bergabung bersama BrideLink dan temukan pelaminan serta vendor terbaik
+            untuk hari istimewamu, semua dalam satu tempat.
+        </p>
+
+        <div class="cta-buttons">
+            <a href="register.html" class="cta-btn cta-primary">Daftar Gratis</a>
+            <a href="login.html" class="cta-btn cta-secondary">Login</a>
+        </div>
+
+        <ul class="cta-points">
+            <li>✓ Vendor terpercaya</li>
+            <li>✓ Harga transparan</li>
+            <li>✓ Ulasan asli pengantin</li>
+        </ul>
+
+    </div>
+
+</section>
+<!-- FAQ -->
+<section class="faq-section" id="faq">
+
+    <div class="faq-header">
+        <span class="faq-label">FAQ</span>
+        <h2>Pertanyaan yang Sering Diajukan</h2>
+        <p>Jawaban singkat untuk hal-hal yang paling sering ditanyakan calon pengantin</p>
+    </div>
+
+    <div class="faq-list">
+
+        <details class="faq-item" open>
+            <summary>Bagaimana cara memesan pelaminan atau vendor?</summary>
+            <p>
+                Daftar atau login, pilih pelaminan atau vendor yang kamu suka, lalu ajukan
+                pemesanan dengan memilih tanggal acara. Vendor akan mengonfirmasi
+                ketersediaan dan detail layanan kepadamu.
+            </p>
+        </details>
+
+        <details class="faq-item">
+            <summary>Apakah mendaftar di BrideLink gratis?</summary>
+            <p>
+                Ya, pendaftaran untuk calon pengantin gratis. Kamu bisa menjelajahi
+                vendor, membandingkan harga, dan membaca ulasan tanpa biaya.
+            </p>
+        </details>
+
+        <details class="faq-item">
+            <summary>Bagaimana sistem pembayarannya?</summary>
+            <p>
+                Pembayaran umumnya dilakukan bertahap, yaitu uang muka lalu pelunasan,
+                sesuai kesepakatan dengan vendor. Rincian metode pembayaran akan tampil
+                saat kamu melakukan pemesanan.
+            </p>
+        </details>
+
+        <details class="faq-item">
+            <summary>Bagaimana jika saya ingin membatalkan atau mengubah jadwal?</summary>
+            <p>
+                Kebijakan pembatalan dan perubahan jadwal berbeda di setiap vendor.
+                Pastikan kamu membaca ketentuannya di halaman detail sebelum memesan,
+                atau tanyakan langsung kepada vendor.
+            </p>
+        </details>
+
+        <details class="faq-item">
+            <summary>Bagaimana cara bergabung sebagai vendor?</summary>
+            <p>
+                Daftar akun, lalu lengkapi profil usaha dan unggah foto serta daftar
+                harga layananmu. Setelah diverifikasi, profilmu akan tampil di BrideLink.
+            </p>
+        </details>
+
+    </div>
+</section>
+
+
+
+<!-- FOOTER -->
+<footer class="footer" id="tentang">
+    <div class="footer-container">
+
+        <!-- BRAND -->
+        <div class="footer-col footer-about">
+            <a href="index.html" class="footer-logo">
+                <img src="logo.png" alt="BrideLink">
+            </a>
+
+            <p>
+                BrideLink adalah marketplace pernikahan yang mempertemukan
+                calon pengantin dengan vendor pelaminan terbaik.
+                Wujudkan pernikahan impianmu bersama BrideLink.
+            </p>
+        </div>
+
+        <!-- JELAJAHI -->
+        <div class="footer-col">
+            <h4>Jelajahi</h4>
+            <a href="index.html">Beranda</a>
+            <a href="#pelaminan">Rekomendasi Pelaminan</a>
+            <a href="#testimoni">Testimoni</a>
+            <a href="#faq">FAQ</a>
+        </div>
+
+        <!-- LAYANAN -->
+        <div class="footer-col">
+            <h4>Layanan Kami</h4>
+            <a href="#pelaminan">Cari Pelaminan</a>
+            <a href="register.html">Daftar Pelanggan</a>
+            <a href="daftar-vendor.html">Daftar Vendor</a>
+            <a href="login.html">Masuk Akun</a>
+        </div>
+
+        <!-- KONTAK -->
+        <div class="footer-col footer-contact">
+            <h4>Hubungi Kami</h4>
+
+            <a href="mailto:halo@bridelink.id">
+                halo@bridelink.id
+            </a>
+
+            <a href="https://wa.me/6281234567890">
+                +62 812-3456-7890
+            </a>
+
+             <a href="https://wa.me/6281234567890">
+                bridelink_
+            </a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 BrideLink. Semua hak dilindungi.</p>
+    </div>
+</footer>
+<!-- JAVASCRIPT -->
+<script src="script.js"></script>
+
+</body>
+</html>

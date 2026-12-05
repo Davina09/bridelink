@@ -1,0 +1,511 @@
+:root {
+    --maroon: #800227;
+    --dark-maroon: #570019;
+    --gold: #D5AE70;
+    --cream: #FFF9F2;
+    --text: #421A25;
+    --muted: #88777A;
+    --border: #EDE3E1;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #FAF7F5;
+    color: var(--text);
+    font-family: Arial, sans-serif;
+}
+
+.detail-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 24px 60px;
+}
+
+/* ===== Judul + panah kembali ===== */
+.page-heading {
+    margin-bottom: 28px;
+}
+
+.title-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.title-row h1 {
+    margin: 0;
+    font-size: 28px;
+    color: var(--dark-maroon);
+}
+
+.back-arrow {
+    color: var(--maroon);
+    text-decoration: none;
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1;
+    position: relative;
+    top: -4px;
+    transition: 0.2s;
+}
+
+.back-arrow:hover {
+    color: var(--dark-maroon);
+    transform: translateX(-3px);
+}
+
+.page-heading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* ===== Layout dua kolom ===== */
+.detail-layout {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 24px;
+    align-items: start;
+}
+
+.main-column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 4px 15px rgba(66, 26, 37, 0.035);
+}
+
+.card h2 {
+    margin: 0 0 20px;
+    font-size: 16px;
+    color: var(--dark-maroon);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.card h2::before {
+    content: "";
+    width: 4px;
+    height: 18px;
+    border-radius: 2px;
+    background: var(--gold);
+}
+
+/* ===== Kartu utama pelaminan ===== */
+.hero-card {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    padding: 18px;
+}
+
+.hero-card img {
+    width: 190px;
+    height: 135px;
+    object-fit: cover;
+    border-radius: 10px;
+    background: var(--cream);
+    flex-shrink: 0;
+}
+
+.hero-eyebrow {
+    margin: 0 0 6px;
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.hero-card h3 {
+    margin: 0 0 8px;
+    font-size: 21px;
+    color: var(--dark-maroon);
+}
+
+.hero-card p {
+    margin: 0 0 12px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* ===== Status ===== */
+.status {
+    display: inline-block;
+    padding: 6px 13px;
+    border-radius: 20px;
+    background: #FFF2D9;
+    color: #9A681B;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.status.diproses {
+    background: #E6F0FB;
+    color: #245A9A;
+}
+
+.status.selesai {
+    background: #E5F5E9;
+    color: #26743C;
+}
+
+.status.dibatalkan {
+    background: #FCE8E8;
+    color: #A52C36;
+}
+
+/* ===== Info grid ===== */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px 24px;
+}
+
+.info-item span {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.info-item strong {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.info-item.full {
+    grid-column: 1 / -1;
+}
+
+.info-item a {
+    color: var(--maroon);
+    font-weight: 700;
+}
+
+/* ===== Kartu pembayaran ===== */
+.payment-card {
+    position: sticky;
+    top: 20px;
+}
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 13px;
+    font-size: 13px;
+}
+
+.price-row span {
+    color: var(--muted);
+}
+
+.price-row strong {
+    text-align: right;
+}
+
+.price-divider {
+    border: none;
+    border-top: 1px dashed var(--border);
+    margin: 18px 0;
+}
+
+.total-box {
+    background: var(--maroon);
+    color: white;
+    border-radius: 11px;
+    padding: 16px 18px;
+    margin-top: 18px;
+}
+
+.total-box span {
+    display: block;
+    font-size: 12px;
+    opacity: 0.8;
+    margin-bottom: 6px;
+}
+
+.total-box strong {
+    font-size: 24px;
+}
+
+/* ===== Tombol aksi ===== */
+.action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-danger {
+    width: 100%;
+    padding: 13px 18px;
+    border-radius: 8px;
+    border: none;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.modal-actions .btn-primary,
+.modal-actions .btn-secondary {
+    width: auto;
+}
+
+.btn-primary {
+    background: var(--maroon);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--dark-maroon);
+}
+
+.btn-secondary {
+    background: #F2EEEE;
+    color: var(--text);
+}
+
+.btn-secondary:hover {
+    background: #E8E2E2;
+}
+
+.btn-outline {
+    background: white;
+    color: var(--maroon);
+    border: 1px solid var(--maroon);
+}
+
+.btn-outline:hover {
+    background: var(--cream);
+}
+
+.btn-danger {
+    background: white;
+    color: #B32635;
+    border: 1px solid #B32635;
+}
+
+.btn-danger:hover {
+    background: #FDF3F4;
+}
+
+.btn-danger:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.action-note {
+    margin: 0;
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+}
+
+/* ===== Popup ===== */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(35, 12, 20, 0.55);
+    backdrop-filter: blur(4px);
+    z-index: 999;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-overlay.show {
+    display: flex;
+}
+
+.modal {
+    background: white;
+    width: 100%;
+    max-width: 480px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 28px;
+    border-radius: 15px;
+}
+
+.modal h2 {
+    margin: 0 0 8px;
+    font-size: 21px;
+    color: var(--dark-maroon);
+}
+
+.modal-description {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.modal label {
+    display: block;
+    margin: 18px 0 8px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.modal label small {
+    color: var(--muted);
+    font-weight: 400;
+}
+
+.modal textarea,
+.modal input[type="file"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #E4DADD;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    background: white;
+}
+
+.modal textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.modal textarea:focus {
+    outline: none;
+    border-color: var(--maroon);
+    box-shadow: 0 0 0 3px rgba(128, 2, 39, 0.07);
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.modal-actions button {
+    min-width: 100px;
+}
+
+/* ===== Bintang ===== */
+.rating-stars {
+    display: flex;
+    gap: 6px;
+}
+
+.rating-stars button {
+    padding: 0;
+    border: none;
+    background: none;
+    color: #D5D0D0;
+    font-size: 38px;
+    line-height: 1;
+    cursor: pointer;
+    transition: 0.15s;
+}
+
+.rating-stars button:hover {
+    transform: scale(1.12);
+}
+
+.rating-stars button.selected {
+    color: #E5A72E;
+}
+
+.stars-static {
+    font-size: 26px;
+    letter-spacing: 3px;
+    color: #D5D0D0;
+}
+
+.stars-static .on {
+    color: #E5A72E;
+}
+
+/* ===== Preview media ===== */
+.media-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.media-preview img,
+.media-preview video {
+    width: 85px;
+    height: 85px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.view-review-text {
+    margin: 14px 0;
+    font-size: 14px;
+    line-height: 1.7;
+    white-space: pre-line;
+}
+
+.view-review-date {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* ===== Responsif ===== */
+@media (max-width: 880px) {
+    .detail-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .payment-card {
+        position: static;
+    }
+}
+
+@media (max-width: 560px) {
+    .detail-container {
+        padding: 28px 14px 45px;
+    }
+
+    .title-row h1 {
+        font-size: 23px;
+    }
+
+    .hero-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hero-card img {
+        width: 100%;
+        height: 180px;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    .modal {
+        padding: 22px;
+    }
+}

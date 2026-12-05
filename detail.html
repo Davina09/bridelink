@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Pelaminan - BrideLink</title>
+    <link rel="stylesheet" href="detail.css">
+</head>
+<body>
+
+
+
+<main class="detail-container">
+
+    <section class="vendor-heading">
+    <div class="vendor-title-row">
+        <a href="cari.html" class="back-link" aria-label="Kembali ke pencarian">
+            <span class="back-icon">←</span>
+        </a>
+
+        <span class="category-badge" id="vendorCategory">Elegan</span>
+    </div>
+
+    <h1 id="vendorName">Sylphina Wedding Organizer</h1>
+    <p id="vendorLocation">📍 Kertapati</p>
+    <p id="vendorRating">⭐ 4,9 (1.234 ulasan)</p>
+</section>
+
+    <section class="gallery">
+        <img id="mainPhoto" src="pelaminan-1.jpg" alt="Foto pelaminan">
+    </section>
+
+    <section class="detail-layout">
+
+        <div class="detail-main">
+
+            <!-- DESKRIPSI -->
+            <section class="detail-section">
+                <h2>Tentang Vendor</h2>
+                <p id="vendorDescription"></p>
+            </section>
+
+            <!-- FASILITAS -->
+            <section class="detail-section">
+                <h2>Fasilitas Vendor</h2>
+                <div class="facility-list" id="facilityList"></div>
+            </section>
+
+            <!-- PAKET -->
+            <section class="detail-section">
+                <h2>Pilih Paket Pelaminan</h2>
+                <p class="section-desc">
+                    Pilih paket yang sesuai dengan kebutuhan acara kamu.
+                </p>
+                <div id="packageList" class="package-list"></div>
+            </section>
+
+           <!-- TAMBAHAN -->
+            <section class="detail-section">
+                <h2>Tambahan Layanan</h2>
+                <p class="section-desc">
+                    Tambahkan layanan sesuai kebutuhan. Biaya akan dihitung otomatis.
+                </p>
+                <div id="addonList" class="addon-list"></div>
+            </section>
+            <!-- KALENDER -->
+            <section class="detail-section">
+                <h2>Ketersediaan Tanggal</h2>
+                <p class="section-desc">
+                    Pilih tanggal acara yang masih tersedia.
+                </p>
+
+                <div class="calendar">
+                    <div class="calendar-head">
+                        <button id="prevMonth" type="button">‹</button>
+                        <h3 id="calendarTitle"></h3>
+                        <button id="nextMonth" type="button">›</button>
+                    </div>
+
+                    <div class="calendar-week">
+                        <span>Min</span><span>Sen</span>
+                        <span>Sel</span><span>Rab</span>
+                        <span>Kam</span><span>Jum</span>
+                        <span>Sab</span>
+                    </div>
+
+                    <div class="calendar-days" id="calendarDays"></div>
+
+                    <div class="calendar-legend">
+                        <span><i class="available"></i> Tersedia</span>
+                        <span><i class="booked"></i> Sudah dibooking</span>
+                        <span><i class="selected"></i> Dipilih</span>
+                    </div>
+
+                    <p id="selectedDateText" class="selected-date">
+                        Belum memilih tanggal acara.
+                    </p>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- RINGKASAN -->
+        <aside class="booking-summary">
+            <h2>Ringkasan Pesanan</h2>
+
+            <div class="summary-row">
+                <span>Paket</span>
+                <strong id="summaryPackage">Belum dipilih</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Harga paket</span>
+                <strong id="summaryBase">Rp0</strong>
+            </div>
+
+            <div id="summaryAddons"></div>
+
+            <div class="summary-row">
+                <span>Tanggal acara</span>
+                <strong id="summaryDate">Belum dipilih</strong>
+            </div>
+
+            <div class="summary-total">
+                <span>Total Pembayaran</span>
+                <strong id="summaryTotal">Rp0</strong>
+            </div>
+
+            <button type="button" id="bookingButton" class="booking-button">
+                Lanjutkan Pemesanan
+            </button>
+
+            <p class="summary-note">
+                Total harga merupakan estimasi berdasarkan paket dan tambahan yang dipilih.
+            </p>
+        </aside>
+
+    </section>
+</main>
+
+<script src="data-pelaminan.js"></script>
+<script src="data-detail.js"></script>
+<script src="detail.js"></script>
+</body>
+</html>
